@@ -25,7 +25,21 @@ def set_seed(seed: int):
     torch.cuda.manual_seed_all(seed)
 
 
+def horizon_mse_loss(
+    pred: torch.Tensor,
+    y: torch.Tensor,
+    pred_len: int,
+    weighted: bool = False,
+) -> torch.Tensor:
+    """MSE with optional linear ramp (1.0 -> 1.5) over future steps for long horizons."""
+    if not weighted:
+        return (pred - y).pow(2).mean()
+    w = torch.linspace(1.0, 1.5, pred_len, device=pred.device).view(1, pred_len, 1)
+    return ((pred - y).pow(2) * w).mean()
+
+
 def evaluate(model: nn.Module, loader: DataLoader, device: torch.device):
+    """Standard unweighted MSE — comparable across models and horizons."""
     model.eval()
     tot_se = 0.0
     tot_n = 0
@@ -38,6 +52,28 @@ def evaluate(model: nn.Module, loader: DataLoader, device: torch.device):
             tot_se += se
             tot_n += y.numel()
     return tot_se / tot_n
+
+
+def resolve_train_config(
+    model_name: str,
+    pred_len: int,
+    epochs: int,
+    patience: int,
+    lr: float,
+) -> dict:
+    """Per-(model, horizon) overrides. L=720 + iTransformerCA gets long-horizon tuning."""
+    cfg = {
+        "epochs": epochs,
+        "patience": patience,
+        "lr": lr,
+        "weighted_loss": False,
+    }
+    if model_name.lower() == "itransformerca" and pred_len >= 720:
+        cfg["epochs"] = max(epochs, 55)
+        cfg["patience"] = max(patience, 12)
+        cfg["lr"] = min(lr, 3e-4)
+        cfg["weighted_loss"] = True
+    return cfg
 
 
 def train_one(
@@ -55,10 +91,15 @@ def train_one(
     train_stride: int = 1,
     device: str = "cuda",
     seed: int = 42,
+    weighted_loss: bool = False,
 ):
     set_seed(seed)
     device = torch.device(device if torch.cuda.is_available() else "cpu")
-    print(f"[{model_name}|L={pred_len}] device={device}")
+    extras = []
+    if weighted_loss:
+        extras.append("weighted_loss")
+    extra = f" ({', '.join(extras)})" if extras else ""
+    print(f"[{model_name}|L={pred_len}] device={device}{extra}")
 
     data = load_train_array(csv_path)
     c_in = data.shape[1]
@@ -76,8 +117,11 @@ def train_one(
 
     optim = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(optim, T_max=epochs, eta_min=lr * 0.01)
-    loss_fn = nn.MSELoss()
-    scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
+    use_amp = device.type == "cuda"
+    try:
+        scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+    except AttributeError:
+        scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
 
     best_val = float("inf")
     best_epoch = -1
@@ -95,7 +139,7 @@ def train_one(
             optim.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
                 pred = model(x)
-                loss = loss_fn(pred, y)
+                loss = horizon_mse_loss(pred, y, pred_len, weighted=weighted_loss)
             scaler.scale(loss).backward()
             scaler.unscale_(optim)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -150,6 +194,7 @@ def main():
     results = []
     for m in args.models:
         for L in args.horizons:
+            cfg = resolve_train_config(m, L, args.epochs, args.patience, args.lr)
             r = train_one(
                 model_name=m,
                 pred_len=L,
@@ -157,10 +202,11 @@ def main():
                 out_dir=out_dir,
                 seq_len=args.seq_len,
                 batch_size=args.batch_size,
-                lr=args.lr,
-                epochs=args.epochs,
-                patience=args.patience,
+                lr=cfg["lr"],
+                epochs=cfg["epochs"],
+                patience=cfg["patience"],
                 seed=args.seed,
+                weighted_loss=cfg["weighted_loss"],
             )
             results.append(r)
 

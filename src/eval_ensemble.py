@@ -78,7 +78,11 @@ def main():
         print(f"== L={L}  val windows={len(val_ds)}  using {len(rows)} model(s)")
         preds_list, weights, ys_ref = [], [], None
         for row in rows:
-            model, _ = load_ckpt(Path(row["ckpt"]), device)
+            ckpt_path = Path(row["ckpt"])
+            if not ckpt_path.exists():
+                print(f"   {row['model_name']:>12s}  SKIP missing ckpt: {ckpt_path}")
+                continue
+            model, _ = load_ckpt(ckpt_path, device)
             preds, ys = predict_val(model, val_loader, device)
             ys_ref = ys
             m = mse(preds, ys)
@@ -86,6 +90,9 @@ def main():
             weights.append(1.0 / max(row["best_val_mse"], 1e-6))
             print(f"   {row['model_name']:>12s}  re-eval mse={m:.6f}")
 
+        if not preds_list:
+            print(f"   ENSEMBLE   skip (no available checkpoints)")
+            continue
         weights = np.array(weights)
         weights /= weights.sum()
         ensemble = np.zeros_like(preds_list[0], dtype=np.float64)

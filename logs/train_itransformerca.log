@@ -1,0 +1,163 @@
+/home/niuhaokai/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:54: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[itransformerca|L=96] device=cuda
+  train windows: 17809  val windows: 1905
+/home/niuhaokai/.local/lib/python3.10/site-packages/torch/nn/modules/transformer.py:286: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+  model params: 1.63M
+  ep001 train_mse=0.00644 val_mse=0.00455 lr=4.99e-04 time=6.0s *
+  ep002 train_mse=0.00476 val_mse=0.00406 lr=4.97e-04 time=5.3s *
+  ep003 train_mse=0.00430 val_mse=0.00374 lr=4.93e-04 time=5.0s *
+  ep004 train_mse=0.00401 val_mse=0.00363 lr=4.88e-04 time=5.0s *
+  ep005 train_mse=0.00387 val_mse=0.00352 lr=4.81e-04 time=4.7s *
+  ep006 train_mse=0.00376 val_mse=0.00349 lr=4.73e-04 time=5.1s *
+  ep007 train_mse=0.00367 val_mse=0.00344 lr=4.64e-04 time=5.7s *
+  ep008 train_mse=0.00360 val_mse=0.00342 lr=4.53e-04 time=5.6s *
+  ep009 train_mse=0.00354 val_mse=0.00342 lr=4.41e-04 time=5.1s
+  ep010 train_mse=0.00348 val_mse=0.00335 lr=4.28e-04 time=5.3s *
+  ep011 train_mse=0.00342 val_mse=0.00333 lr=4.13e-04 time=4.9s *
+  ep012 train_mse=0.00337 val_mse=0.00330 lr=3.98e-04 time=5.7s *
+  ep013 train_mse=0.00333 val_mse=0.00330 lr=3.82e-04 time=5.0s
+  ep014 train_mse=0.00330 val_mse=0.00330 lr=3.65e-04 time=5.3s
+  ep015 train_mse=0.00325 val_mse=0.00330 lr=3.47e-04 time=4.8s *
+  ep016 train_mse=0.00322 val_mse=0.00329 lr=3.29e-04 time=5.3s *
+  ep017 train_mse=0.00319 val_mse=0.00327 lr=3.10e-04 time=5.0s *
+  ep018 train_mse=0.00316 val_mse=0.00328 lr=2.91e-04 time=5.0s
+  ep019 train_mse=0.00313 val_mse=0.00325 lr=2.72e-04 time=5.4s *
+  ep020 train_mse=0.00310 val_mse=0.00330 lr=2.52e-04 time=5.1s
+  ep021 train_mse=0.00308 val_mse=0.00328 lr=2.33e-04 time=5.4s
+  ep022 train_mse=0.00305 val_mse=0.00331 lr=2.14e-04 time=5.2s
+  ep023 train_mse=0.00303 val_mse=0.00328 lr=1.95e-04 time=5.7s
+  ep024 train_mse=0.00301 val_mse=0.00329 lr=1.76e-04 time=5.3s
+  ep025 train_mse=0.00299 val_mse=0.00328 lr=1.58e-04 time=5.1s
+  ep026 train_mse=0.00298 val_mse=0.00327 lr=1.40e-04 time=5.2s
+  ep027 train_mse=0.00296 val_mse=0.00336 lr=1.23e-04 time=5.3s
+  early stop @ epoch 27 (best ep 19 val=0.00325)
+[itransformerca|L=96] BEST val_mse=0.00325 -> checkpoints/itransformerca_L96.pt
+[itransformerca|L=192] device=cuda
+  train windows: 17713  val windows: 1809
+/home/niuhaokai/.local/lib/python3.10/site-packages/torch/nn/modules/transformer.py:286: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+  model params: 1.66M
+  ep001 train_mse=0.00689 val_mse=0.00500 lr=4.99e-04 time=5.5s *
+  ep002 train_mse=0.00507 val_mse=0.00457 lr=4.97e-04 time=5.6s *
+  ep003 train_mse=0.00471 val_mse=0.00432 lr=4.93e-04 time=5.5s *
+  ep004 train_mse=0.00446 val_mse=0.00415 lr=4.88e-04 time=5.3s *
+  ep005 train_mse=0.00432 val_mse=0.00406 lr=4.81e-04 time=5.7s *
+  ep006 train_mse=0.00423 val_mse=0.00404 lr=4.73e-04 time=5.3s *
+  ep007 train_mse=0.00416 val_mse=0.00398 lr=4.64e-04 time=5.8s *
+  ep008 train_mse=0.00409 val_mse=0.00393 lr=4.53e-04 time=5.5s *
+  ep009 train_mse=0.00404 val_mse=0.00390 lr=4.41e-04 time=5.5s *
+  ep010 train_mse=0.00399 val_mse=0.00387 lr=4.28e-04 time=5.3s *
+  ep011 train_mse=0.00394 val_mse=0.00389 lr=4.13e-04 time=5.7s
+  ep012 train_mse=0.00390 val_mse=0.00386 lr=3.98e-04 time=5.6s *
+  ep013 train_mse=0.00385 val_mse=0.00385 lr=3.82e-04 time=5.8s *
+  ep014 train_mse=0.00381 val_mse=0.00386 lr=3.65e-04 time=5.8s
+  ep015 train_mse=0.00377 val_mse=0.00386 lr=3.47e-04 time=6.0s
+  ep016 train_mse=0.00373 val_mse=0.00392 lr=3.29e-04 time=5.9s
+  ep017 train_mse=0.00370 val_mse=0.00385 lr=3.10e-04 time=5.6s
+  ep018 train_mse=0.00366 val_mse=0.00385 lr=2.91e-04 time=5.9s *
+  ep019 train_mse=0.00363 val_mse=0.00390 lr=2.72e-04 time=5.4s
+  ep020 train_mse=0.00360 val_mse=0.00395 lr=2.52e-04 time=5.5s
+  ep021 train_mse=0.00356 val_mse=0.00391 lr=2.33e-04 time=5.2s
+  ep022 train_mse=0.00354 val_mse=0.00413 lr=2.14e-04 time=5.3s
+  ep023 train_mse=0.00351 val_mse=0.00404 lr=1.95e-04 time=5.8s
+  ep024 train_mse=0.00349 val_mse=0.00403 lr=1.76e-04 time=5.6s
+  ep025 train_mse=0.00346 val_mse=0.00397 lr=1.58e-04 time=5.9s
+  ep026 train_mse=0.00345 val_mse=0.00402 lr=1.40e-04 time=5.8s
+  early stop @ epoch 26 (best ep 18 val=0.00385)
+[itransformerca|L=192] BEST val_mse=0.00385 -> checkpoints/itransformerca_L192.pt
+[itransformerca|L=336] device=cuda
+  train windows: 17569  val windows: 1665
+/home/niuhaokai/.local/lib/python3.10/site-packages/torch/nn/modules/transformer.py:286: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+  model params: 1.69M
+  ep001 train_mse=0.00765 val_mse=0.00554 lr=4.99e-04 time=8.2s *
+  ep002 train_mse=0.00569 val_mse=0.00513 lr=4.97e-04 time=7.9s *
+  ep003 train_mse=0.00533 val_mse=0.00489 lr=4.93e-04 time=9.2s *
+  ep004 train_mse=0.00508 val_mse=0.00469 lr=4.88e-04 time=9.5s *
+  ep005 train_mse=0.00492 val_mse=0.00459 lr=4.81e-04 time=8.6s *
+  ep006 train_mse=0.00482 val_mse=0.00449 lr=4.73e-04 time=8.1s *
+  ep007 train_mse=0.00474 val_mse=0.00445 lr=4.64e-04 time=9.4s *
+  ep008 train_mse=0.00465 val_mse=0.00441 lr=4.53e-04 time=8.3s *
+  ep009 train_mse=0.00459 val_mse=0.00431 lr=4.41e-04 time=7.4s *
+  ep010 train_mse=0.00454 val_mse=0.00430 lr=4.28e-04 time=8.8s *
+  ep011 train_mse=0.00448 val_mse=0.00426 lr=4.13e-04 time=8.3s *
+  ep012 train_mse=0.00444 val_mse=0.00425 lr=3.98e-04 time=8.2s *
+  ep013 train_mse=0.00439 val_mse=0.00437 lr=3.82e-04 time=9.2s
+  ep014 train_mse=0.00435 val_mse=0.00420 lr=3.65e-04 time=9.4s *
+  ep015 train_mse=0.00430 val_mse=0.00421 lr=3.47e-04 time=9.1s
+  ep016 train_mse=0.00426 val_mse=0.00427 lr=3.29e-04 time=8.5s
+  ep017 train_mse=0.00422 val_mse=0.00425 lr=3.10e-04 time=8.8s
+  ep018 train_mse=0.00418 val_mse=0.00429 lr=2.91e-04 time=9.7s
+  ep019 train_mse=0.00414 val_mse=0.00423 lr=2.72e-04 time=9.2s
+  ep020 train_mse=0.00411 val_mse=0.00431 lr=2.52e-04 time=9.4s
+  ep021 train_mse=0.00408 val_mse=0.00424 lr=2.33e-04 time=7.7s
+  ep022 train_mse=0.00405 val_mse=0.00421 lr=2.14e-04 time=68.1s
+  early stop @ epoch 22 (best ep 14 val=0.00420)
+[itransformerca|L=336] BEST val_mse=0.00420 -> checkpoints/itransformerca_L336.pt
+[itransformerca|L=720] device=cuda (weighted_loss)
+  train windows: 17185  val windows: 1281
+/home/niuhaokai/.local/lib/python3.10/site-packages/torch/nn/modules/transformer.py:286: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+  model params: 3.55M
+  ep001 train_mse=0.01191 val_mse=0.00655 lr=3.00e-04 time=45.4s *
+  ep002 train_mse=0.00897 val_mse=0.00606 lr=2.99e-04 time=27.3s *
+  ep003 train_mse=0.00849 val_mse=0.00570 lr=2.98e-04 time=37.0s *
+  ep004 train_mse=0.00810 val_mse=0.00542 lr=2.96e-04 time=34.4s *
+  ep005 train_mse=0.00777 val_mse=0.00524 lr=2.94e-04 time=27.0s *
+  ep006 train_mse=0.00749 val_mse=0.00503 lr=2.91e-04 time=27.8s *
+  ep007 train_mse=0.00730 val_mse=0.00497 lr=2.88e-04 time=24.8s *
+  ep008 train_mse=0.00716 val_mse=0.00489 lr=2.85e-04 time=17.1s *
+  ep009 train_mse=0.00701 val_mse=0.00501 lr=2.81e-04 time=16.8s
+  ep010 train_mse=0.00691 val_mse=0.00476 lr=2.76e-04 time=16.3s *
+  ep011 train_mse=0.00678 val_mse=0.00487 lr=2.72e-04 time=16.3s
+  ep012 train_mse=0.00668 val_mse=0.00471 lr=2.66e-04 time=17.2s *
+  ep013 train_mse=0.00656 val_mse=0.00470 lr=2.61e-04 time=16.7s *
+  ep014 train_mse=0.00649 val_mse=0.00468 lr=2.55e-04 time=16.3s *
+  ep015 train_mse=0.00640 val_mse=0.00473 lr=2.49e-04 time=15.8s
+  ep016 train_mse=0.00633 val_mse=0.00467 lr=2.42e-04 time=17.0s *
+  ep017 train_mse=0.00626 val_mse=0.00456 lr=2.35e-04 time=15.4s *
+  ep018 train_mse=0.00617 val_mse=0.00454 lr=2.28e-04 time=29.2s *
+  ep019 train_mse=0.00611 val_mse=0.00457 lr=2.21e-04 time=31.7s
+  ep020 train_mse=0.00606 val_mse=0.00449 lr=2.13e-04 time=31.8s *
+  ep021 train_mse=0.00600 val_mse=0.00452 lr=2.05e-04 time=29.2s
+  ep022 train_mse=0.00595 val_mse=0.00448 lr=1.97e-04 time=25.6s *
+  ep023 train_mse=0.00590 val_mse=0.00451 lr=1.89e-04 time=27.5s
+  ep024 train_mse=0.00584 val_mse=0.00449 lr=1.81e-04 time=30.7s
+  ep025 train_mse=0.00579 val_mse=0.00442 lr=1.73e-04 time=28.3s *
+  ep026 train_mse=0.00575 val_mse=0.00447 lr=1.64e-04 time=21.5s
+  ep027 train_mse=0.00572 val_mse=0.00438 lr=1.56e-04 time=17.3s *
+  ep028 train_mse=0.00568 val_mse=0.00445 lr=1.47e-04 time=15.9s
+  ep029 train_mse=0.00564 val_mse=0.00438 lr=1.39e-04 time=16.7s *
+  ep030 train_mse=0.00561 val_mse=0.00443 lr=1.30e-04 time=15.7s
+  ep031 train_mse=0.00558 val_mse=0.00442 lr=1.22e-04 time=17.4s
+  ep032 train_mse=0.00555 val_mse=0.00442 lr=1.14e-04 time=22.2s
+  ep033 train_mse=0.00552 val_mse=0.00438 lr=1.06e-04 time=20.3s
+  ep034 train_mse=0.00548 val_mse=0.00438 lr=9.76e-05 time=21.8s *
+  ep035 train_mse=0.00546 val_mse=0.00437 lr=8.98e-05 time=17.2s *
+  ep036 train_mse=0.00544 val_mse=0.00438 lr=8.22e-05 time=15.8s
+  ep037 train_mse=0.00542 val_mse=0.00437 lr=7.48e-05 time=15.6s *
+  ep038 train_mse=0.00539 val_mse=0.00438 lr=6.77e-05 time=18.5s
+  ep039 train_mse=0.00537 val_mse=0.00435 lr=6.08e-05 time=18.0s *
+  ep040 train_mse=0.00535 val_mse=0.00434 lr=5.43e-05 time=15.9s *
+  ep041 train_mse=0.00533 val_mse=0.00435 lr=4.80e-05 time=17.8s
+  ep042 train_mse=0.00532 val_mse=0.00437 lr=4.21e-05 time=16.7s
+  ep043 train_mse=0.00530 val_mse=0.00438 lr=3.65e-05 time=17.1s
+  ep044 train_mse=0.00529 val_mse=0.00438 lr=3.14e-05 time=15.9s
+  ep045 train_mse=0.00527 val_mse=0.00439 lr=2.66e-05 time=17.6s
+  ep046 train_mse=0.00526 val_mse=0.00436 lr=2.22e-05 time=38.1s
+  ep047 train_mse=0.00525 val_mse=0.00436 lr=1.82e-05 time=42.1s
+  ep048 train_mse=0.00524 val_mse=0.00438 lr=1.47e-05 time=34.9s
+  ep049 train_mse=0.00524 val_mse=0.00439 lr=1.16e-05 time=27.5s
+  ep050 train_mse=0.00523 val_mse=0.00438 lr=9.02e-06 time=20.0s
+  ep051 train_mse=0.00523 val_mse=0.00436 lr=6.86e-06 time=26.5s
+  ep052 train_mse=0.00522 val_mse=0.00437 lr=5.17e-06 time=23.7s
+  early stop @ epoch 52 (best ep 40 val=0.00434)
+[itransformerca|L=720] BEST val_mse=0.00434 -> checkpoints/itransformerca_L720.pt
+
+=== Summary ===
+  itransformerca L= 96  val_mse=0.00325
+  itransformerca L=192  val_mse=0.00385
+  itransformerca L=336  val_mse=0.00420
+  itransformerca L=720  val_mse=0.00434

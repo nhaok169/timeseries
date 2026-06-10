@@ -183,6 +183,53 @@ class DLinear(nn.Module):
 
 
 # ---------------------------------------------------------------------------
+# Periodic positional encoding (exploit ~24-step cycle in the data)
+# ---------------------------------------------------------------------------
+class PeriodicPositionalEncoding(nn.Module):
+    """Fourier features at period P, added to all channels along the time axis."""
+
+    def __init__(self, seq_len: int, period: int = 24, n_harmonics: int = 2):
+        super().__init__()
+        t = torch.arange(seq_len, dtype=torch.float32)
+        feats = []
+        for h in range(1, n_harmonics + 1):
+            omega = 2 * math.pi * h / period
+            feats.append(torch.sin(omega * t))
+            feats.append(torch.cos(omega * t))
+        pe = torch.stack(feats, dim=-1)  # [T, 2*n_harmonics]
+        self.register_buffer("pe", pe, persistent=False)
+        self.proj = nn.Linear(pe.shape[-1], 1, bias=False)
+        self.scale = nn.Parameter(torch.tensor(0.1))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # x: [B, T, C]
+        delta = self.proj(self.pe).squeeze(-1)  # [T]
+        return x + self.scale * delta.view(1, -1, 1)
+
+
+# ---------------------------------------------------------------------------
+# Channel attention — SE-style gating over channel tokens
+# ---------------------------------------------------------------------------
+class ChannelAttention(nn.Module):
+    """Gate each channel token after the encoder (cross-variable re-weighting)."""
+
+    def __init__(self, n_channels: int, reduction: int = 16):
+        super().__init__()
+        mid = max(n_channels // reduction, 4)
+        self.fc1 = nn.Linear(n_channels, mid)
+        self.relu = nn.ReLU()
+        self.fc2 = nn.Linear(mid, n_channels)
+        self.sigmoid = nn.Sigmoid()
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # x: [B, C, d_model]
+        avg = x.mean(dim=-1)
+        mx, _ = x.max(dim=-1)
+        w = self.sigmoid(self.fc2(self.relu(self.fc1(avg + mx))))  # [B, C]
+        return x * w.unsqueeze(-1)
+
+
+# ---------------------------------------------------------------------------
 # iTransformer — invert channels and time, treat each channel as a token
 # ---------------------------------------------------------------------------
 class iTransformer(nn.Module):
@@ -230,6 +277,58 @@ class iTransformer(nn.Module):
 
 
 # ---------------------------------------------------------------------------
+# iTransformerCA — iTransformer + period PE + channel attention
+# ---------------------------------------------------------------------------
+class iTransformerCA(nn.Module):
+    def __init__(
+        self,
+        c_in: int,
+        seq_len: int,
+        pred_len: int,
+        period: int = 24,
+        d_model: int = 256,
+        n_heads: int = 8,
+        n_layers: int = 3,
+        d_ff: int = 512,
+        dropout: float = 0.1,
+        ca_reduction: int = 16,
+    ):
+        super().__init__()
+        self.c_in = c_in
+        self.seq_len = seq_len
+        self.pred_len = pred_len
+        self.revin = RevIN(c_in)
+        self.period_pe = PeriodicPositionalEncoding(seq_len, period=period)
+        self.embed = nn.Linear(seq_len, d_model)
+        self.drop = nn.Dropout(dropout)
+        encoder_layer = nn.TransformerEncoderLayer(
+            d_model=d_model,
+            nhead=n_heads,
+            dim_feedforward=d_ff,
+            dropout=dropout,
+            activation="gelu",
+            batch_first=True,
+            norm_first=True,
+        )
+        self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=n_layers)
+        self.chan_attn = ChannelAttention(c_in, reduction=ca_reduction)
+        self.proj = nn.Linear(d_model, pred_len)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # x: [B, T, C]
+        x = self.revin.norm(x)
+        x = self.period_pe(x)
+        z = x.permute(0, 2, 1)  # [B, C, T]
+        z = self.embed(z)  # [B, C, d_model]
+        z = self.drop(z)
+        z = self.encoder(z)
+        z = self.chan_attn(z)
+        out = self.proj(z).permute(0, 2, 1)  # [B, pred_len, C]
+        out = self.revin.denorm(out)
+        return out
+
+
+# ---------------------------------------------------------------------------
 # Build helper
 # ---------------------------------------------------------------------------
 def build_model(name: str, c_in: int, seq_len: int, pred_len: int) -> nn.Module:
@@ -243,4 +342,15 @@ def build_model(name: str, c_in: int, seq_len: int, pred_len: int) -> nn.Module:
         return DLinear(c_in, seq_len, pred_len, kernel_size=25)
     if name == "itransformer":
         return iTransformer(c_in, seq_len, pred_len, d_model=256, n_heads=8, n_layers=3, d_ff=512, dropout=0.1)
+    if name == "itransformerca":
+        # L=720 long-horizon specialisation: slightly larger encoder
+        if pred_len >= 720:
+            return iTransformerCA(
+                c_in, seq_len, pred_len, period=24,
+                d_model=320, n_heads=8, n_layers=4, d_ff=640, dropout=0.08,
+            )
+        return iTransformerCA(
+            c_in, seq_len, pred_len, period=24,
+            d_model=256, n_heads=8, n_layers=3, d_ff=512, dropout=0.1,
+        )
     raise ValueError(f"unknown model: {name}")

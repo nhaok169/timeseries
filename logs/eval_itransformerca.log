@@ -1,0 +1,26 @@
+/home/niuhaokai/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:54: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+device=cuda
+
+== L=96  val windows=1905  using 1 model(s)
+/home/niuhaokai/.local/lib/python3.10/site-packages/torch/nn/modules/transformer.py:286: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+   itransformerca  re-eval mse=0.003255
+   ENSEMBLE   mse=0.003255  weights=[1.0]
+== L=192  val windows=1809  using 1 model(s)
+   itransformerca  re-eval mse=0.003847
+   ENSEMBLE   mse=0.003847  weights=[1.0]
+== L=336  val windows=1665  using 1 model(s)
+   itransformerca  re-eval mse=0.004201
+   ENSEMBLE   mse=0.004201  weights=[1.0]
+== L=720  val windows=1281  using 1 model(s)
+   itransformerca  re-eval mse=0.004345
+   ENSEMBLE   mse=0.004344  weights=[1.0]
+
+======================================
+  L= 96  ensemble val_mse = 0.003255
+  L=192  ensemble val_mse = 0.003847
+  L=336  ensemble val_mse = 0.004201
+  L=720  ensemble val_mse = 0.004344
+  AVERAGE          = 0.003912
+======================================

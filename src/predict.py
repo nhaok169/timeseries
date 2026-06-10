@@ -78,6 +78,9 @@ def main():
         weights = []
         for row in top:
             ck = Path(row["ckpt"])
+            if not ck.exists():
+                print(f"  SKIP missing ckpt: {ck}")
+                continue
             model, state = load_ckpt(ck, device)
             n_p = sum(p.numel() for p in model.parameters())
             pred = predict_batched(model, hist, device)
@@ -86,6 +89,8 @@ def main():
             preds.append(pred)
             # weight by inverse val MSE so better models contribute more
             weights.append(1.0 / max(row["best_val_mse"], 1e-6))
+        if not preds:
+            raise SystemExit(f"no usable checkpoint for horizon {L} (files missing?)")
         weights = np.array(weights, dtype=np.float64)
         weights /= weights.sum()
         avg = np.zeros_like(preds[0], dtype=np.float64)
